@@ -1,0 +1,6 @@
+metric,baseline_start,baseline_end,baseline_numerator,baseline_denominator,pilot_start,pilot_end,pilot_numerator,pilot_denominator,notes
+eligible inquiries,,,,,,,,,Use consistent channel and business hours
+assigned inquiries,,,,,,,,,Count unique requests
+booked inquiries,,,,,,,,,Keep late bookings in their original inquiry cohort
+completed appointments,,,,,,,,,Report unfinished visits separately
+median meaningful response minutes,,,,,,,,,Record number of measurable responses in denominator and unanswered separately

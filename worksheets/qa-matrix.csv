@@ -1,0 +1,6 @@
+id,change,scenario,expected,result,owner,evidence,rollback
+QA-01,website form,valid synthetic request,One assigned CRM record and clear confirmation,,,,
+QA-02,website form,required field missing,Visible field error and no CRM record,,,,
+QA-03,phone,missed synthetic call,One callback task and no unapproved SMS,,,,
+QA-04,schedule,reschedule synthetic appointment,Old reminder stops and new window confirms,,,,
+QA-05,quote follow-up,reply or stop request,No scheduled follow-up sends,,,,

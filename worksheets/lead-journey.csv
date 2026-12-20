@@ -1,0 +1,2 @@
+id,channel,received_local,first_meaningful_response_local,assigned_owner,next_step,due_local,outcome,stop_reason
+DEMO-01,website,2026-12-01 15:10,2026-12-01 15:24,Taylor,confirm arrival window,2026-12-01 16:00,booked,

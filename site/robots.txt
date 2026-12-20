@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /contractor-field-guide/
+
+Sitemap: https://unitedsystemsagency.github.io/contractor-field-guide/sitemap.xml

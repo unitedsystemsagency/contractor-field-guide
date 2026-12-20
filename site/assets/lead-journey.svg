@@ -1,0 +1,11 @@
+<svg viewBox="0 0 1000 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="name note">
+<title id="name">The contractor customer journey</title><desc id="note">Five stages with arrows: Inquiry, Answer, Quote, Book, Learn. Under each is the task and handoff.</desc>
+<rect width="1000" height="200" rx="25" fill="#e8edda"/>
+<g fill="#4a592d" font-family="system-ui,sans-serif"><text x="35" y="45" font-size="17" font-weight="700" letter-spacing="3">WHO OWNS THE NEXT STEP?</text></g>
+<g fill="#fcfdf7" stroke="#bfc9a9" stroke-width="1.5">
+<rect x="34" y="72" width="154" height="95" rx="12"/><rect x="229" y="72" width="154" height="95" rx="12"/><rect x="424" y="72" width="154" height="95" rx="12"/><rect x="619" y="72" width="154" height="95" rx="12"/><rect x="814" y="72" width="154" height="95" rx="12"/>
+</g>
+<path d="M197 117h21m-7-7 7 7-7 7m181-7h21m-7-7 7 7-7 7m181-7h21m-7-7 7 7-7 7m181-7h21m-7-7 7 7-7 7" fill="none" stroke="#608034" stroke-width="2.75"/>
+<g fill="#1e2b15" font-family="system-ui,sans-serif" text-anchor="middle" font-weight="700" font-size="20"><text x="111" y="112">Inquiry</text><text x="306" y="112">Answer</text><text x="501" y="112">Quote</text><text x="696" y="112">Book</text><text x="891" y="112">Learn</text></g>
+<g fill="#44503c" font-family="system-ui,sans-serif" text-anchor="middle" font-size="13"><text x="111" y="139">Capture the request</text><text x="306" y="139">Assign an owner</text><text x="501" y="139">Agree a next step</text><text x="696" y="139">Confirm the visit</text><text x="891" y="139">Check the outcome</text></g>
+</svg>
