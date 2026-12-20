@@ -21,7 +21,7 @@ refs={
  'fake':('Google Maps: Prohibited and restricted content','https://support.google.com/contributionpolicy/answer/7400114'),
  'ftcreview':('FTC: Consumer Reviews and Testimonials Rule Q&A','https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers'),
  'spam':('FTC: CAN-SPAM Act compliance guide','https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business'),
- 'robotext':('FCC: Unwanted calls and texts','https://www.fcc.gov/consumers/guides/stop-unwanted-robocalls-and-texts'),
+ 'robotext':('FCC rules for calls, texts and consent (47 CFR § 64.1200)','https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200'),
  'data':('FTC: Protecting Personal Information','https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business'),
  'ai':('Google Search Central: AI optimization guide','https://developers.google.com/search/docs/fundamentals/ai-optimization-guide'),
  'sitemap':('Google Search Central: Build and submit a sitemap','https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap'),
@@ -59,12 +59,89 @@ def webpath(r): return f'guides/{r[0]}/{r[1]}.html'
 def shell(title,desc,body,prefix=''):
  return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(title)} | UnitedSystems Field Guide</title><meta name="description" content="{esc(desc)}">
+<title>{esc(title)} | UnitedSystems</title><meta name="description" content="{esc(desc)}">
 <link rel="stylesheet" href="{prefix}assets/style.css"></head><body><a class="skip" href="#content">Skip to content</a>
-<header><a class="brand" href="{prefix}index.html"><span>◆</span> UnitedSystems <small>FIELD GUIDE</small></a><a href="{prefix}index.html#chapters">Browse guides</a></header>
+<header><a class="brand" href="{prefix}index.html"><span>◆</span> UnitedSystems <small>FIELD GUIDE</small></a><nav aria-label="Field guide"><a href="{prefix}index.html#chapters">Playbooks</a><a href="{prefix}trades/index.html">Trades</a><a href="{prefix}cities/index.html">Cities</a></nav></header>
 <main id="content">{body}</main>
 <footer><span>UnitedSystems · Operations resources for US home-service teams</span><a href="https://unitedsystemsagency.com/">About UnitedSystems ↗</a></footer>
 </body></html>'''
+def records(filename):
+ data=[line.split('|') for line in (P/filename).read_text(encoding='utf-8').splitlines() if line]
+ assert all(len(row)==9 and all(row) for row in data)
+ return data
+
+trades=records('trades.txt')
+cities=records('cities.txt')
+trade_index={row[0]:row for row in trades}
+assert len(trade_index)==len(trades)==50 and len(cities)==30
+assert all(row[2] in trade_index for row in cities)
+assert all(row[-1] in by_slug for row in trades)
+def city_slug(row):
+ return row[0].split(',')[0].lower().replace(' ','-')
+
+def related_trades(slug):
+ matches=[r for r in trades if r[-1]==slug]
+ if not matches:
+  return ''
+ links=''.join(f'<li><a href="../../trades/{key}.html">{esc(name)} — {esc(topic)}</a></li>' for key,name,topic,*_ in matches)
+ return '<h2>Use this in the field</h2><ul>'+links+'</ul>'
+
+def directory(kind, title, summary, sections):
+ jumps=[]
+ cards=[]
+ for i,(heading,items) in enumerate(sections,1):
+  jumps.append(f'<a href="#group-{i}">{esc(heading)}</a>')
+  links=''.join(f'<li><a href="{key}.html">{esc(label)}</a><span>{esc(topic)}</span></li>' for key,label,topic in sorted(items,key=lambda row:row[1]))
+  cards.append(f'<section id="group-{i}" class="chapter directory"><h2>{esc(heading)}</h2><ul>{links}</ul></section>')
+ body=f'<h1>{title}</h1><p class="lede">{summary}</p><nav class="sections" aria-label="Jump to a section">{"".join(jumps)}</nav><div class="chapters">{"".join(cards)}</div>'
+ write(f'site/{kind}/index.html',shell(title,summary,body,'../'))
+
+def article(kind,label,topic,lead,body):
+ title=f'{label} — {topic}'
+ crumb=f'<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Field guide</a> / <a href="index.html">{kind}</a></nav>'
+ return f'{crumb}<article><h1>{esc(title)}</h1><p class="lede">{esc(lead)}</p>{body}</article>'
+
+trade_groups=['Heating, cooling and power','Water, plumbing and pools','Building and exterior work','Grounds and site services','Interiors and specialty services']
+directory('trades','Contractor trade directory','Choose among 50 trades for intake questions, common job failures, practical next steps and a way to check the result.',[
+ (name,[r[:3] for r in trades[i*10:i*10+10]]) for i,name in enumerate(trade_groups)])
+regions=[('Texas','TX'),('Mountain and Southwest','AZ CO UT'),('Pacific states','OR CA'),
+         ('Plains and Midwest','OK KS OH MN'),('Northeast and Mid-Atlantic','MA NY DC'),
+         ('Southeast','NC TN FL')]
+directory('cities','City guides for contractors','Explore 30 US cities through real job decisions, local public guidance and worked examples. Check which rules apply before booking a job.',[
+ (name,[(city_slug(r),r[0],r[1]) for r in cities if r[0][-2:] in states.split()]) for name,states in regions])
+
+for key,name,topic,lead,ask,failure,action,measure,slug in trades:
+ guide=by_slug[slug]
+ body=f"""<h2>What to ask</h2><p>{esc(ask)}</p>
+ <section class="example"><h2>What can go wrong</h2><p>{esc(failure)}</p><small>Illustrative example</small></section>
+ <h2>How to handle it</h2><p>{esc(action)}</p>
+ <h2>What to measure</h2><p>{esc(measure)}</p>
+ <h2>Related field notes</h2><ul><li><a href="../{webpath(guide)}">{esc(guide[2])}</a></li>"""
+ for city in cities:
+  if city[2]==key:
+   body+=f'<li><a href="../cities/{city_slug(city)}.html">{esc(city[0])} — {esc(city[1])}</a></li>'
+ body+='</ul>'
+ write(f'site/trades/{key}.html',shell(f'{name} — {topic}',lead,article('Trades',name,topic,lead,body),'../'))
+
+for row in cities:
+ place,topic,key,lead,rule,action,example,source,url=row
+ trade=trade_index[key]
+ body=f"""<h2>Local guidance</h2><p>{esc(rule)}</p>
+ <p><a href="{esc(url)}">{esc(source)}</a></p>
+ <h2>Plan the work</h2><p>{esc(action)}</p>
+ <section class="example"><h2>Worked example</h2><p>{esc(example)}</p></section>
+ <p class="watch">Confirm the current requirements with the authority responsible for the address before committing to the work.</p>
+ <p><a href="../trades/{key}.html">{esc(trade[1])} — {esc(trade[2])}</a></p>"""
+ write(f'site/cities/{city_slug(row)}.html',shell(f'{place} — {topic}',lead if len(lead)<=160 else lead.split('. ')[0].rstrip('.')+'.',article('Cities',place,topic,lead,body),'../'))
+
+chapter_meta=[
+ 'Plan contractor website forms, assign new inquiries, confirm bookings and check how quickly your team responds to a request.',
+ 'Route missed calls, dispatch urgent work and test new phone systems with practical scripts and callback checks for contractors.',
+ 'Manage estimate stages, follow up on open quotes and turn approved work into confirmed appointments without unnecessary reminders.',
+ 'Schedule service visits, handle changes, coordinate field crews and ask for honest customer reviews after the work is complete.',
+ 'Measure lead sources, run a small operations pilot, protect customer records and publish useful local service information.'
+]
+
 for i,(r,t) in enumerate(zip(rows,targets),1):
  ch,slug,title,answer,steps,example,test,risk=r; other=by_slug[t]; ch_title=chapters[ch][0]
  steps=[period(s) for s in steps.split('; ')]; assert len(steps)==4
@@ -103,7 +180,7 @@ for i,(r,t) in enumerate(zip(rows,targets),1):
 <h2>Check it works</h2><p>{esc(test)}</p><p class="watch"><strong>Watch for:</strong> {esc(risk)}</p>
 <p><strong>Related:</strong> <a href="../{other[0]}/{other[1]}.html">{esc(other[2])}</a>.</p>'''
  if sources: b+='<h2>Primary references</h2><ul>'+''.join(f'<li><a href="{u}">{esc(n)}</a></li>' for n,u in sources)+'</ul>'
- b+='</article>'
+ b+=related_trades(slug)+'</article>'
  write('site/'+webpath(r),shell(title,answer,b,'../../'))
 
 groups=collections.defaultdict(list)
@@ -115,6 +192,8 @@ readme=f'''# UnitedSystems Contractor Field Guide
 {intro}
 
 ![A customer request passes through five linked operating steps](assets/lead-journey.svg)
+
+[Browse 50 trades]({BASE}trades/) · [Explore 30 city guides]({BASE}cities/)
 
 ## Start here
 
@@ -131,7 +210,7 @@ for c,(title,summary,flow) in chapters.items():
  readme+=f'\n### [{title}](guides/{c}/README.md)\n\n{summary}\n\n'+''.join(f'- [{r[2]}]({mdpath(r)})\n' for r in groups[c])
  write(f'guides/{c}/README.md',f'# {title}\n\n[Field guide index](../../README.md)\n\n{summary}\n\n**Process:** {flow}\n\n'+''.join(f'- [{r[2]}]({r[1]}.md) — {r[3]}\n' for r in groups[c]))
  b=f'<nav class="crumb"><a href="../../index.html">Field guide</a></nav><h1>{esc(title)}</h1><p class="lede">{esc(summary)}</p><p class="watch">{esc(flow)}</p><ul class="topic-list">'+''.join(f'<li><a href="{r[1]}.html">{esc(r[2])}</a><p>{esc(r[3])}</p></li>' for r in groups[c])+'</ul>'
- write(f'site/guides/{c}/index.html',shell(title,summary,b,'../../'))
+ write(f'site/guides/{c}/index.html',shell(title,chapter_meta[list(chapters).index(c)],b,'../../'))
  cards.append(f'<section class="chapter"><p class="eyebrow">CHAPTER {c[:2]} · 10 GUIDES</p><h2><a href="guides/{c}/index.html">{esc(title)}</a></h2><p>{esc(summary)}</p><ul>'+''.join(f'<li><a href="{webpath(r)}">{esc(r[2])}</a></li>' for r in groups[c])+'</ul></section>')
 readme+='''
 ## Worksheets
@@ -139,15 +218,15 @@ readme+='''
 - [Lead journey audit CSV](worksheets/lead-journey.csv): eight workflow and timing fields plus an example.
 - [Two-week pilot scorecard CSV](worksheets/pilot-scorecard.csv): record counts and a comparable baseline.
 - [Workflow test cases CSV](worksheets/qa-matrix.csv): expected behavior, failures, and rollout evidence.
-- [Private prepublication and indexing checklist](MAINTAINERS.md).
+- [Publishing and indexing checklist](MAINTAINERS.md).
 
 ## About this guide
 
 UnitedSystems publishes these resources for local-service teams. Templates and examples are illustrative, not client results, legal advice, or a promise of performance. Check official rules and get appropriate advice for your situation before automating messages, recording calls, or handling customer data. Share no customer information in pull requests. Explore [UnitedSystems](https://unitedsystemsagency.com/) if you want implementation help.
 '''
 write('README.md',readme)
-idx=f'<div class="hero"><p class="eyebrow">UNITEDSYSTEMS · OPERATIONS PLAYBOOK</p><h1>Contractor Field Guide</h1><p class="lede">{esc(intro)}</p><a class="action" href="#chapters">Browse 50 playbooks ↓</a></div><img class="diagram" src="assets/lead-journey.svg" alt="Five stages: inquiry, answer, quote, book, and learn."><h2 id="chapters">Browse by job to do</h2><div class="chapters">{"".join(cards)}</div><p class="watch">Examples are illustrative, not client results or legal advice. Check official rules and get appropriate help before automating communications or handling customer data.</p>'
-write('site/index.html',shell('Contractor Field Guide','50 practical guides for HVAC, plumbing, roofing and home-service teams on calls, forms, estimates, booking, reviews and local search.',idx))
+idx=f'<div class="hero"><p class="eyebrow">UNITEDSYSTEMS · OPERATIONS PLAYBOOK</p><h1>Contractor Field Guide</h1><p class="lede">{esc(intro)}</p><a class="action" href="#chapters">50 playbooks ↓</a> <a class="action" href="trades/index.html">50 trades</a> <a class="action" href="cities/index.html">30 cities</a></div><img class="diagram" src="assets/lead-journey.svg" alt="Five stages: inquiry, answer, quote, book, and learn."><h2 id="chapters">Browse by job to do</h2><div class="chapters">{"".join(cards)}</div><p class="watch">Examples are illustrative, not client results or legal advice. Check official rules and get appropriate help before automating communications or handling customer data.</p>'
+write('site/index.html',shell('Contractor Field Guide','Browse 50 trade guides, 30 city examples and 50 contractor playbooks on calls, estimates, scheduling, field work and follow-up.',idx))
 write('site/.nojekyll','')
 write('worksheets/lead-journey.csv','''id,channel,received_local,first_meaningful_response_local,assigned_owner,next_step,due_local,outcome,stop_reason
 DEMO-01,website,2026-12-01 15:10,2026-12-01 15:24,Taylor,confirm arrival window,2026-12-01 16:00,booked,''')

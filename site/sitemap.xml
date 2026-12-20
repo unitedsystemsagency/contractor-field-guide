@@ -1,6 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/arlington.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/austin.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/boston.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/charlotte.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/columbus.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/dallas.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/denver.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/el-paso.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/fort-worth.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/frisco.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/houston.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/los-angeles.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/mesa.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/miami.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/minneapolis.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/nashville.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/new-york-city.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/oklahoma-city.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/orlando.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/phoenix.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/plano.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/portland.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/raleigh.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/sacramento.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/salt-lake-city.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/san-antonio.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/san-diego.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/tampa.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/washington.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/cities/wichita.html</loc></url>
   <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/guides/01-intake/</loc></url>
   <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/guides/01-intake/booking-request-vs-confirmed.html</loc></url>
   <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/guides/01-intake/form-confirmation.html</loc></url>
@@ -56,4 +87,55 @@
   <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/guides/05-measurement/source-attribution.html</loc></url>
   <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/guides/05-measurement/two-week-pilot.html</loc></url>
   <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/guides/05-measurement/weekly-five-metrics.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/appliances.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/backflow.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/cabinetry.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/concrete.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/decks.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/demolition.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/drains.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/ductwork.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/electricians.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/energy-audits.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/ev-charging.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/excavation.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/fencing.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/fire-safety.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/flooring.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/foundation.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/garage-doors.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/generators.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/gutters.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/heat-pumps.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/heating.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/hvac.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/insulation.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/irrigation.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/junk-removal.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/landscaping.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/lawn-care.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/masonry.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/moving.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/painting.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/pest-control.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/plumbing.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/pools.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/pressure-washing.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/remodeling.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/restoration.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/roofing.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/septic.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/sewer.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/siding.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/snow-removal.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/solar.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/storm-protection.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/tile.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/tree-care.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/water-heaters.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/water-treatment.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/wells.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/wildlife.html</loc></url>
+  <url><loc>https://unitedsystemsagency.github.io/contractor-field-guide/trades/windows.html</loc></url>
 </urlset>

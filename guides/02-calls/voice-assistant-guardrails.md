@@ -27,5 +27,5 @@ Test an out-of-area emergency, a disputed bill and a noisy call; each must exit 
 
 ## Primary references
 
-- [FCC: Unwanted calls and texts](https://www.fcc.gov/consumers/guides/stop-unwanted-robocalls-and-texts)
+- [FCC rules for calls, texts and consent (47 CFR § 64.1200)](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200)
 - [FTC: Protecting Personal Information](https://www.ftc.gov/business-guidance/resources/protecting-personal-information-guide-business)

@@ -4,6 +4,8 @@ A practical reference for US HVAC, plumbing, roofing and other home-service team
 
 ![A customer request passes through five linked operating steps](assets/lead-journey.svg)
 
+[Browse 50 trades](https://unitedsystemsagency.github.io/contractor-field-guide/trades/) · [Explore 30 city guides](https://unitedsystemsagency.github.io/contractor-field-guide/cities/)
+
 ## Start here
 
 - Not sure where requests disappear? [Map your lead journey](guides/01-intake/lead-journey.md).
@@ -94,7 +96,7 @@ Verify the work, keep data safe and make your guides findable.
 - [Lead journey audit CSV](worksheets/lead-journey.csv): eight workflow and timing fields plus an example.
 - [Two-week pilot scorecard CSV](worksheets/pilot-scorecard.csv): record counts and a comparable baseline.
 - [Workflow test cases CSV](worksheets/qa-matrix.csv): expected behavior, failures, and rollout evidence.
-- [Private prepublication and indexing checklist](MAINTAINERS.md).
+- [Publishing and indexing checklist](MAINTAINERS.md).
 
 ## About this guide
 

@@ -28,4 +28,4 @@ Opt out a synthetic test contact and ensure a scheduled follow-up stays canceled
 ## Primary references
 
 - [FTC: CAN-SPAM Act compliance guide](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business)
-- [FCC: Unwanted calls and texts](https://www.fcc.gov/consumers/guides/stop-unwanted-robocalls-and-texts)
+- [FCC rules for calls, texts and consent (47 CFR § 64.1200)](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200)
